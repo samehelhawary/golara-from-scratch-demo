@@ -14,5 +14,5 @@ import (
 func TestTheApplicationReturnsASuccessfulResponse(t *testing.T) {
 	app := gtest.NewApp(t, bootstrap.App)
 
-	app.Get("/").AssertOk().AssertSee("Hello World")
+	app.Get("/").AssertOk().AssertSee("Hello, friend")
 }

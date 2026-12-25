@@ -4,29 +4,68 @@
 package views
 
 import (
+	"fmt"
+
 	"github.com/samehelhawary/golara-framework/katana"
 	"github.com/samehelhawary/golara-framework/view"
 )
 
 // WelcomeData is the data of the welcome view (its @props).
-type WelcomeData struct{}
+type WelcomeData struct {
+	Greeting string
+	Person   string
+}
+
+// NewWelcomeData returns WelcomeData holding the @props defaults.
+func NewWelcomeData() WelcomeData {
+	return WelcomeData{
+		Greeting: "Hello",
+		Person:   "friend",
+	}
+}
 
 // WelcomeDataFromMap builds WelcomeData from a map keyed by prop name.
 func WelcomeDataFromMap(m map[string]any) (WelcomeData, error) {
-	var d WelcomeData
-	_ = m
+	d := NewWelcomeData()
+	for k, v := range m {
+		if v == nil {
+			continue
+		}
+		switch k {
+		case "greeting":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop greeting of view welcome is %T, want string", view.ErrDataType, v)
+			}
+			d.Greeting = x
+		case "person":
+			x, ok := v.(string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop person of view welcome is %T, want string", view.ErrDataType, v)
+			}
+			d.Person = x
+		}
+	}
 	return d, nil
 }
 
 // Welcome renders the welcome view.
 func Welcome(w *katana.Writer, d WelcomeData) error {
 	d = view.Compose(w, "welcome", d)
-	/*line welcome.katana.html:1*/ {
+	greeting := d.Greeting
+	_ = greeting
+	person := d.Person
+	_ = person
+	/*line welcome.katana.html:2*/ {
 		__c1 := NewComponentsLayoutData()
 		__m2 := w.Mark()
-		/*line welcome.katana.html:2*/ w.Raw("    <h1>Hello World</h1>\n")
-		/*line welcome.katana.html:3*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
-		/*line welcome.katana.html:1*/ if err := ComponentsLayout(w, __c1); err != nil {
+		/*line welcome.katana.html:3*/ w.Raw("    <h1>")
+		/*line welcome.katana.html:3:8*/ katana.Escape(w /*line welcome.katana.html:3:10*/, greeting)
+		/*line welcome.katana.html:3:22*/ w.Raw(", ")
+		/*line welcome.katana.html:3:24*/ katana.Escape(w /*line welcome.katana.html:3:26*/, person)
+		/*line welcome.katana.html:3:36*/ w.Raw("</h1>\n")
+		/*line welcome.katana.html:4*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line welcome.katana.html:2*/ if err := ComponentsLayout(w, __c1); err != nil {
 			return err
 		}
 	}
@@ -37,6 +76,7 @@ func init() {
 	view.Register(view.Typed(view.Binding[WelcomeData]{
 		Name:    "welcome",
 		Func:    Welcome,
+		New:     NewWelcomeData,
 		FromMap: WelcomeDataFromMap,
 	}))
 }

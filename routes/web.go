@@ -13,7 +13,10 @@ import (
 // They run with the "web" middleware group (sessions, cookies, CSRF).
 func Web(r *routing.Router) {
 	r.Get("/", func(c *http.Ctx) error {
-		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{})
+		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{
+			Greeting: "Hello",
+			Person:   c.Query("person", "friend"),
+		})
 	}).As("home")
 
 	r.Get("/about", func(c *http.Ctx) error {
