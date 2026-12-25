@@ -19,4 +19,8 @@ func Web(r *routing.Router) {
 	r.Get("/about", func(c *http.Ctx) error {
 		return c.View(200, "about", nil)
 	})
+
+	r.Get("/contact", func(c *http.Ctx) error {
+		return http.RenderView(c, 200, views.Contact, views.ContactData{})
+	})
 }

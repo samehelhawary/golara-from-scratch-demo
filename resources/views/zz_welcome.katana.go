@@ -21,7 +21,15 @@ func WelcomeDataFromMap(m map[string]any) (WelcomeData, error) {
 // Welcome renders the welcome view.
 func Welcome(w *katana.Writer, d WelcomeData) error {
 	d = view.Compose(w, "welcome", d)
-	/*line welcome.katana.html:1*/ w.Raw("<h1>Hello World</h1>\n\n<a href=\"/about\">About Us</a>\n")
+	/*line welcome.katana.html:1*/ {
+		__c1 := NewComponentsLayoutData()
+		__m2 := w.Mark()
+		/*line welcome.katana.html:2*/ w.Raw("    <h1>Hello World</h1>\n")
+		/*line welcome.katana.html:3*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line welcome.katana.html:1*/ if err := ComponentsLayout(w, __c1); err != nil {
+			return err
+		}
+	}
 	return w.Err()
 }
 

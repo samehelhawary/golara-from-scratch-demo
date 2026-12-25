@@ -1,0 +1,25 @@
+@props(title string = "Golara")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; }
+        nav { display: flex; gap: 1.5rem; padding: 1.25rem 2rem; background: #1c1917; }
+        nav a { color: #fafaf9; text-decoration: none; font-weight: 600; }
+        main { max-width: 40rem; margin: 3rem auto; padding: 0 2rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <main {{ attributes.Merge("class", "page") }}>
+        {{ slot }}
+    </main>
+</body>
+</html>

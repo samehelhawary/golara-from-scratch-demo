@@ -21,7 +21,16 @@ func AboutDataFromMap(m map[string]any) (AboutData, error) {
 // About renders the about view.
 func About(w *katana.Writer, d AboutData) error {
 	d = view.Compose(w, "about", d)
-	/*line about.katana.html:1*/ w.Raw("<h1>About Us</h1>\n\n<a href=\"/\">Home</a>\n")
+	/*line about.katana.html:1*/ {
+		__c1 := NewComponentsLayoutData()
+		__c1.Title = "About Us"
+		__m2 := w.Mark()
+		/*line about.katana.html:2*/ w.Raw("    <h1>About Us</h1>\n")
+		/*line about.katana.html:3*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line about.katana.html:1*/ if err := ComponentsLayout(w, __c1); err != nil {
+			return err
+		}
+	}
 	return w.Err()
 }
 
