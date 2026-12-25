@@ -83,23 +83,27 @@ func ComponentsLayout(w *katana.Writer, d ComponentsLayoutData) error {
 	_ = slot
 	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
 	/*line components/layout.katana.html:7:11*/ katana.Escape(w /*line components/layout.katana.html:7:13*/, title)
-	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <link href=\"https://cdn.jsdelivr.net/npm/daisyui@5\" rel=\"stylesheet\" type=\"text/css\">\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <style>\n        h1 { font-size: 1.875rem; font-weight: 700; }\n        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }\n    </style>\n</head>\n<body class=\"min-h-screen bg-base-200\">\n    <nav class=\"navbar border-b border-base-300 bg-base-100 px-6\">\n        <div class=\"navbar-start w-auto flex-1\">\n            <a href=\"/\" class=\"text-xl font-bold\">Idea</a>\n        </div>\n        <div class=\"navbar-center gap-1\">\n            <a href=\"/ideas\" class=\"btn btn-ghost btn-sm\">Ideas</a>\n            <a href=\"/about\" class=\"btn btn-ghost btn-sm\">About</a>\n            <a href=\"/contact\" class=\"btn btn-ghost btn-sm\">Contact</a>\n        </div>\n        <div class=\"navbar-end w-auto flex-1 gap-2\">\n            ")
-	/*line components/layout.katana.html:26:12*/ if !katana.Authenticated(w) {
-		/*line components/layout.katana.html:27*/ w.Raw("                <a href=\"/login\" class=\"btn btn-ghost btn-sm\">Sign In</a>\n                <a href=\"/register\" class=\"btn btn-primary btn-sm\">Register</a>\n            ")
+	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <link href=\"https://cdn.jsdelivr.net/npm/daisyui@5\" rel=\"stylesheet\" type=\"text/css\">\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <style>\n        h1 { font-size: 1.875rem; font-weight: 700; }\n        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }\n    </style>\n</head>\n<body class=\"min-h-screen bg-base-200\">\n    <nav class=\"navbar border-b border-base-300 bg-base-100 px-6\">\n        <div class=\"navbar-start w-auto flex-1\">\n            <a href=\"/\" class=\"text-xl font-bold\">Idea</a>\n        </div>\n        <div class=\"navbar-center gap-1\">\n            <a href=\"/ideas\" class=\"btn btn-ghost btn-sm\">Ideas</a>\n            <a href=\"/about\" class=\"btn btn-ghost btn-sm\">About</a>\n            <a href=\"/contact\" class=\"btn btn-ghost btn-sm\">Contact</a>\n                ")
+	/*line components/layout.katana.html:24:16*/ if katana.Can(w /*line components/layout.katana.html:24:20*/, "view-admin") {
+		/*line components/layout.katana.html:25*/ w.Raw("                    <a href=\"/admin\" class=\"btn btn-ghost btn-sm\">Admin</a>\n                ")
 	}
-	/*line components/layout.katana.html:30*/ w.Raw("            ")
-	/*line components/layout.katana.html:30:12*/ if katana.Authenticated(w) {
-		/*line components/layout.katana.html:31*/ w.Raw("                <span class=\"text-sm\">")
-		/*line components/layout.katana.html:31:38*/ katana.Escape(w /*line components/layout.katana.html:31:40*/, userName(w))
-		/*line components/layout.katana.html:31:55*/ w.Raw("</span>\n                <form action=\"/logout\" method=\"POST\">\n                    ")
-		/*line components/layout.katana.html:33:20*/ katana.CSRFField(w)
-		/*line components/layout.katana.html:34*/ w.Raw("                    <button type=\"submit\" class=\"btn btn-ghost btn-sm\">Log Out</button>\n                </form>\n            ")
+	/*line components/layout.katana.html:27*/ w.Raw("        </div>\n        <div class=\"navbar-end w-auto flex-1 gap-2\">\n            ")
+	/*line components/layout.katana.html:29:12*/ if !katana.Authenticated(w) {
+		/*line components/layout.katana.html:30*/ w.Raw("                <a href=\"/login\" class=\"btn btn-ghost btn-sm\">Sign In</a>\n                <a href=\"/register\" class=\"btn btn-primary btn-sm\">Register</a>\n            ")
 	}
-	/*line components/layout.katana.html:37*/ w.Raw("        </div>\n    </nav>\n    <main ")
-	/*line components/layout.katana.html:39:10*/ katana.Escape(w /*line components/layout.katana.html:39:12*/, attributes.Merge("class", "mx-auto max-w-4xl px-6 py-10"))
-	/*line components/layout.katana.html:39:73*/ w.Raw(">\n        ")
-	/*line components/layout.katana.html:40:8*/ katana.Escape(w /*line components/layout.katana.html:40:10*/, slot)
-	/*line components/layout.katana.html:40:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
+	/*line components/layout.katana.html:33*/ w.Raw("            ")
+	/*line components/layout.katana.html:33:12*/ if katana.Authenticated(w) {
+		/*line components/layout.katana.html:34*/ w.Raw("                <span class=\"text-sm\">")
+		/*line components/layout.katana.html:34:38*/ katana.Escape(w /*line components/layout.katana.html:34:40*/, userName(w))
+		/*line components/layout.katana.html:34:55*/ w.Raw("</span>\n                <form action=\"/logout\" method=\"POST\">\n                    ")
+		/*line components/layout.katana.html:36:20*/ katana.CSRFField(w)
+		/*line components/layout.katana.html:37*/ w.Raw("                    <button type=\"submit\" class=\"btn btn-ghost btn-sm\">Log Out</button>\n                </form>\n            ")
+	}
+	/*line components/layout.katana.html:40*/ w.Raw("        </div>\n    </nav>\n    <main ")
+	/*line components/layout.katana.html:42:10*/ katana.Escape(w /*line components/layout.katana.html:42:12*/, attributes.Merge("class", "mx-auto max-w-4xl px-6 py-10"))
+	/*line components/layout.katana.html:42:73*/ w.Raw(">\n        ")
+	/*line components/layout.katana.html:43:8*/ katana.Escape(w /*line components/layout.katana.html:43:10*/, slot)
+	/*line components/layout.katana.html:43:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

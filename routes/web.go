@@ -49,5 +49,9 @@ func Web(r *routing.Router) {
 		r.Post("/login", gauth.SessionController{}.Store)
 	}, routing.Middleware("guest"))
 
+	r.Get("/admin", func(c *http.Ctx) error {
+		return http.RenderView(c, 200, views.Admin, views.AdminData{})
+	}).Middleware("can:view-admin").As("admin")
+
 	r.Post("/logout", gauth.SessionController{}.Destroy).Middleware("auth").As("logout")
 }

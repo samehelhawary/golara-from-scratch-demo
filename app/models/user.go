@@ -26,6 +26,7 @@ type User struct {
 	EmailVerifiedAt *time.Time `db:"email_verified_at"`
 	Password        string     `db:"password" fillable:"" hidden:""`
 	Remember        *string    `db:"remember_token" hidden:""`
+	Admin           bool       `db:"admin"`
 
 	Ideas []*Idea `rel:"hasMany"`
 }

@@ -21,6 +21,9 @@
             <a href="/ideas" class="btn btn-ghost btn-sm">Ideas</a>
             <a href="/about" class="btn btn-ghost btn-sm">About</a>
             <a href="/contact" class="btn btn-ghost btn-sm">Contact</a>
+                @can("view-admin")
+                    <a href="/admin" class="btn btn-ghost btn-sm">Admin</a>
+                @endcan
         </div>
         <div class="navbar-end w-auto flex-1 gap-2">
             @guest

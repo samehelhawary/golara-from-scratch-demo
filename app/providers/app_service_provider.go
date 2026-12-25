@@ -4,6 +4,7 @@ package providers
 import (
 	"context"
 
+	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"demo/app/models"
@@ -21,5 +22,8 @@ func (AppServiceProvider) Register(ctx context.Context, app *foundation.App) err
 
 // Boot bootstraps services.
 func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
+	app.Gate().Define("view-admin", gate.Func(func(ctx context.Context, u *models.User) gate.Response {
+		return gate.When(u.Admin)
+	}))
 	return nil
 }

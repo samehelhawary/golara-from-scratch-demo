@@ -144,6 +144,7 @@ const (
 	UserColEmailVerifiedAt = "email_verified_at"
 	UserColPassword        = "password"
 	UserColRemember        = "remember_token"
+	UserColAdmin           = "admin"
 )
 
 // UserCols holds the column names of User.
@@ -156,6 +157,7 @@ var UserCols = struct {
 	EmailVerifiedAt string
 	Password        string
 	Remember        string
+	Admin           string
 }{
 	ID:              UserColID,
 	CreatedAt:       UserColCreatedAt,
@@ -165,6 +167,7 @@ var UserCols = struct {
 	EmailVerifiedAt: UserColEmailVerifiedAt,
 	Password:        UserColPassword,
 	Remember:        UserColRemember,
+	Admin:           UserColAdmin,
 }
 
 func init() {
@@ -177,7 +180,7 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember},
+		Columns:      []string{UserColID, UserColCreatedAt, UserColUpdatedAt, UserColName, UserColEmail, UserColEmailVerifiedAt, UserColPassword, UserColRemember, UserColAdmin},
 		Track:        true,
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
@@ -201,6 +204,8 @@ func init() {
 				return (*strataNullString)(&m.Password)
 			case 7:
 				return &m.Remember
+			case 8:
+				return (*strataNullBool)(&m.Admin)
 			}
 			return nil
 		},
@@ -222,6 +227,8 @@ func init() {
 				return m.Password
 			case 7:
 				return m.Remember
+			case 8:
+				return m.Admin
 			}
 			return nil
 		},
@@ -244,11 +251,13 @@ func init() {
 				return genapi.AppendJSONTime(b, *m.EmailVerifiedAt, layout), nil
 			case 6:
 				return genapi.AppendJSONString(b, m.Password), nil
+			case 7:
+				if m.Remember == nil {
+					return append(b, "null"...), nil
+				}
+				return genapi.AppendJSONString(b, *m.Remember), nil
 			}
-			if m.Remember == nil {
-				return append(b, "null"...), nil
-			}
-			return genapi.AppendJSONString(b, *m.Remember), nil
+			return strconv.AppendBool(b, m.Admin), nil
 		},
 		Model: func(m *User) *strata.Model { return &m.Model },
 		New:   func() *User { return new(User) },
@@ -259,6 +268,34 @@ func init() {
 
 // MarshalJSON encodes User as the source framework's toJson.
 func (m User) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
+// strataNullBool scans a bool column, storing the zero value for NULL.
+type strataNullBool bool
+
+func (n *strataNullBool) Scan(v any) error {
+	switch x := v.(type) {
+	case nil:
+		*n = false
+		return nil
+	case bool:
+		*n = strataNullBool(x)
+		return nil
+	case int64:
+		*n = x != 0
+		return nil
+	case []byte:
+		if b, err := strconv.ParseBool(string(x)); err == nil {
+			*n = strataNullBool(b)
+			return nil
+		}
+	}
+	var s sql.Null[bool]
+	if err := s.Scan(v); err != nil {
+		return err
+	}
+	*n = strataNullBool(s.V)
+	return nil
+}
 
 // strataNullInt64 scans an int64 column, storing the zero value for NULL.
 type strataNullInt64 int64
