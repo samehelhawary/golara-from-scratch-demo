@@ -8,6 +8,7 @@ import (
 	"github.com/samehelhawary/golara-framework/foundation"
 
 	"demo/app/models"
+	"demo/app/policies"
 )
 
 // AppServiceProvider registers and boots the application's services.
@@ -25,5 +26,6 @@ func (AppServiceProvider) Boot(ctx context.Context, app *foundation.App) error {
 	app.Gate().Define("view-admin", gate.Func(func(ctx context.Context, u *models.User) gate.Response {
 		return gate.When(u.Admin)
 	}))
+	policies.RegisterPolicies(app.Gate())
 	return nil
 }

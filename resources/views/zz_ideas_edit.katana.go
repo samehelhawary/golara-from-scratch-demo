@@ -54,14 +54,17 @@ func IdeasEdit(w *katana.Writer, d IdeasEditData) error {
 		/*line ideas/edit.katana.html:10:9*/ katana.Escape(w /*line ideas/edit.katana.html:10:11*/, idea.Description)
 		/*line ideas/edit.katana.html:10:31*/ w.Raw("</textarea>\n        <div class=\"flex gap-2\">\n            <button type=\"submit\" class=\"btn btn-primary\">Update Idea</button>\n            <a href=\"/ideas/")
 		/*line ideas/edit.katana.html:13:28*/ katana.Escape(w /*line ideas/edit.katana.html:13:30*/, idea.ID)
-		/*line ideas/edit.katana.html:13:41*/ w.Raw("\" class=\"btn btn-ghost\">Cancel</a>\n        </div>\n    </form>\n\n    <form action=\"/ideas/")
-		/*line ideas/edit.katana.html:17:25*/ katana.Escape(w /*line ideas/edit.katana.html:17:27*/, idea.ID)
-		/*line ideas/edit.katana.html:17:38*/ w.Raw("\" method=\"POST\" class=\"mt-8\">\n        ")
-		/*line ideas/edit.katana.html:18:8*/ katana.CSRFField(w)
-		/*line ideas/edit.katana.html:19*/ w.Raw("        ")
-		/*line ideas/edit.katana.html:19:8*/ katana.MethodField(w /*line ideas/edit.katana.html:19:15*/, "DELETE")
-		/*line ideas/edit.katana.html:20*/ w.Raw("        <button type=\"submit\" class=\"btn btn-error btn-outline btn-sm\">Delete this idea</button>\n    </form>\n")
-		/*line ideas/edit.katana.html:22*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line ideas/edit.katana.html:13:41*/ w.Raw("\" class=\"btn btn-ghost\">Cancel</a>\n        </div>\n    </form>\n\n    ")
+		/*line ideas/edit.katana.html:17:4*/ if katana.Can(w /*line ideas/edit.katana.html:17:8*/, "delete" /*line ideas/edit.katana.html:17:18*/, idea) {
+			/*line ideas/edit.katana.html:18*/ w.Raw("        <form action=\"/ideas/")
+			/*line ideas/edit.katana.html:18:29*/ katana.Escape(w /*line ideas/edit.katana.html:18:31*/, idea.ID)
+			/*line ideas/edit.katana.html:18:42*/ w.Raw("\" method=\"POST\" class=\"mt-8\">\n            ")
+			/*line ideas/edit.katana.html:19:12*/ katana.CSRFField(w)
+			/*line ideas/edit.katana.html:20*/ w.Raw("            ")
+			/*line ideas/edit.katana.html:20:12*/ katana.MethodField(w /*line ideas/edit.katana.html:20:19*/, "DELETE")
+			/*line ideas/edit.katana.html:21*/ w.Raw("            <button type=\"submit\" class=\"btn btn-error btn-outline btn-sm\">Delete this idea</button>\n        </form>\n    ")
+		}
+		/*line ideas/edit.katana.html:24*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line ideas/edit.katana.html:3*/ if err := ComponentsLayout(w, __c1); err != nil {
 			return err
 		}

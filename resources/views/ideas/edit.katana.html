@@ -14,9 +14,11 @@
         </div>
     </form>
 
-    <form action="/ideas/{{ idea.ID }}" method="POST" class="mt-8">
-        @csrf
-        @method("DELETE")
-        <button type="submit" class="btn btn-error btn-outline btn-sm">Delete this idea</button>
-    </form>
+    @can("delete", idea)
+        <form action="/ideas/{{ idea.ID }}" method="POST" class="mt-8">
+            @csrf
+            @method("DELETE")
+            <button type="submit" class="btn btn-error btn-outline btn-sm">Delete this idea</button>
+        </form>
+    @endcan
 </x-layout>

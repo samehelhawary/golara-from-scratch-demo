@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"github.com/samehelhawary/golara-framework/auth"
+	"github.com/samehelhawary/golara-framework/auth/gate"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
@@ -29,11 +30,17 @@ func (IdeaController) Index(c *http.Ctx) error {
 
 // Create shows the form for creating a new resource.
 func (IdeaController) Create(c *http.Ctx) error {
+	if err := gate.Authorize(c, "create", gate.Type[*models.Idea]()); err != nil {
+		return err
+	}
 	return http.RenderView(c, 200, views.IdeasCreate, views.IdeasCreateData{})
 }
 
 // Store stores a newly created resource in storage.
 func (IdeaController) Store(c *http.Ctx) error {
+	if err := gate.Authorize(c, "create", gate.Type[*models.Idea]()); err != nil {
+		return err
+	}
 	req, err := validation.Validated[requests.StoreIdeaRequest](c)
 	if err != nil {
 		return err
@@ -50,6 +57,9 @@ func (IdeaController) Store(c *http.Ctx) error {
 // Show displays the specified resource.
 func (IdeaController) Show(c *http.Ctx) error {
 	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	if err := gate.Authorize(c, "view", idea); err != nil {
+		return err
+	}
 	owner, _, err := models.IdeaRel.User.First(c, idea)
 	if err != nil {
 		return err
@@ -60,12 +70,18 @@ func (IdeaController) Show(c *http.Ctx) error {
 // Edit shows the form for editing the specified resource.
 func (IdeaController) Edit(c *http.Ctx) error {
 	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	if err := gate.Authorize(c, "update", idea); err != nil {
+		return err
+	}
 	return http.RenderView(c, 200, views.IdeasEdit, views.IdeasEditData{Idea: idea})
 }
 
 // Update updates the specified resource in storage.
 func (IdeaController) Update(c *http.Ctx) error {
 	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	if err := gate.Authorize(c, "update", idea); err != nil {
+		return err
+	}
 	idea.Description = c.InputString("description")
 	if err := strata.Save(c, idea); err != nil {
 		return err
@@ -76,6 +92,9 @@ func (IdeaController) Update(c *http.Ctx) error {
 // Destroy removes the specified resource from storage.
 func (IdeaController) Destroy(c *http.Ctx) error {
 	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	if err := gate.Authorize(c, "delete", idea); err != nil {
+		return err
+	}
 	if err := strata.Delete(c, idea); err != nil {
 		return err
 	}
