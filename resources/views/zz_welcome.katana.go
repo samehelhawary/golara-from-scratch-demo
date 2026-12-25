@@ -14,6 +14,7 @@ import (
 type WelcomeData struct {
 	Greeting string
 	Person   string
+	Tasks    []string
 }
 
 // NewWelcomeData returns WelcomeData holding the @props defaults.
@@ -44,6 +45,12 @@ func WelcomeDataFromMap(m map[string]any) (WelcomeData, error) {
 				return d, fmt.Errorf("%w: prop person of view welcome is %T, want string", view.ErrDataType, v)
 			}
 			d.Person = x
+		case "tasks":
+			x, ok := v.([]string)
+			if !ok {
+				return d, fmt.Errorf("%w: prop tasks of view welcome is %T, want []string", view.ErrDataType, v)
+			}
+			d.Tasks = x
 		}
 	}
 	return d, nil
@@ -56,16 +63,30 @@ func Welcome(w *katana.Writer, d WelcomeData) error {
 	_ = greeting
 	person := d.Person
 	_ = person
+	tasks := d.Tasks
+	_ = tasks
 	/*line welcome.katana.html:2*/ {
-		__c1 := NewComponentsLayoutData()
-		__m2 := w.Mark()
+		__c2 := NewComponentsLayoutData()
+		__m3 := w.Mark()
 		/*line welcome.katana.html:3*/ w.Raw("    <h1>")
 		/*line welcome.katana.html:3:8*/ katana.Escape(w /*line welcome.katana.html:3:10*/, greeting)
 		/*line welcome.katana.html:3:22*/ w.Raw(", ")
 		/*line welcome.katana.html:3:24*/ katana.Escape(w /*line welcome.katana.html:3:26*/, person)
-		/*line welcome.katana.html:3:36*/ w.Raw("</h1>\n")
-		/*line welcome.katana.html:4*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
-		/*line welcome.katana.html:2*/ if err := ComponentsLayout(w, __c1); err != nil {
+		/*line welcome.katana.html:3:36*/ w.Raw("</h1>\n\n    ")
+		/*line welcome.katana.html:5:4*/ if /*line welcome.katana.html:5:8*/ len(tasks) > 0 {
+			/*line welcome.katana.html:6*/ w.Raw("        <h2>Your tasks</h2>\n        <ul>\n            ")
+			/*line welcome.katana.html:8:12*/ for _, task := range /*line welcome.katana.html:8:21*/ tasks {
+				/*line welcome.katana.html:9*/ w.Raw("                <li>")
+				/*line welcome.katana.html:9:20*/ katana.Escape(w /*line welcome.katana.html:9:22*/, task)
+				/*line welcome.katana.html:9:30*/ w.Raw("</li>\n            ")
+			}
+			/*line welcome.katana.html:11*/ w.Raw("        </ul>\n    ")
+			/*line welcome.katana.html:12:5*/
+		} else {
+			/*line welcome.katana.html:13*/ w.Raw("        <p>No tasks yet. Add one to get started.</p>\n    ")
+		}
+		/*line welcome.katana.html:15*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line welcome.katana.html:2*/ if err := ComponentsLayout(w, __c2); err != nil {
 			return err
 		}
 	}

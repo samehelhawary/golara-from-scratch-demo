@@ -4,6 +4,7 @@ package routes
 
 import (
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/routing"
 
 	"demo/resources/views"
@@ -13,9 +14,13 @@ import (
 // They run with the "web" middleware group (sessions, cookies, CSRF).
 func Web(r *routing.Router) {
 	r.Get("/", func(c *http.Ctx) error {
+		tasks := []string{"Go to the market", "Walk the dog", "Watch a Golara lesson"}
+		log.Debug(c, "tasks loaded", "tasks", tasks)
+
 		return http.RenderView(c, 200, views.Welcome, views.WelcomeData{
 			Greeting: "Hello",
 			Person:   c.Query("person", "friend"),
+			Tasks:    tasks,
 		})
 	}).As("home")
 
