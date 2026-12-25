@@ -50,13 +50,15 @@ func Ideas(w *katana.Writer, d IdeasData) error {
 		/*line ideas.katana.html:14:4*/ if /*line ideas.katana.html:14:8*/ len(ideas) > 0 {
 			/*line ideas.katana.html:15*/ w.Raw("        <ul class=\"mt-8 space-y-2\">\n            ")
 			/*line ideas.katana.html:16:12*/ for _, idea := range /*line ideas.katana.html:16:21*/ ideas {
-				/*line ideas.katana.html:17*/ w.Raw("                <li class=\"rounded-lg border border-stone-200 bg-white p-3\">")
-				/*line ideas.katana.html:17:76*/ katana.Escape(w /*line ideas.katana.html:17:78*/, idea.Description)
-				/*line ideas.katana.html:17:98*/ w.Raw("</li>\n            ")
+				/*line ideas.katana.html:17*/ w.Raw("                <li class=\"rounded-lg border border-stone-200 bg-white p-3\">\n                    <a href=\"/ideas/")
+				/*line ideas.katana.html:18:36*/ katana.Escape(w /*line ideas.katana.html:18:38*/, idea.ID)
+				/*line ideas.katana.html:18:49*/ w.Raw("\">")
+				/*line ideas.katana.html:18:51*/ katana.Escape(w /*line ideas.katana.html:18:53*/, idea.Description)
+				/*line ideas.katana.html:18:73*/ w.Raw("</a>\n                </li>\n            ")
 			}
-			/*line ideas.katana.html:19*/ w.Raw("        </ul>\n    ")
+			/*line ideas.katana.html:21*/ w.Raw("        </ul>\n    ")
 		}
-		/*line ideas.katana.html:21*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line ideas.katana.html:23*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
 		/*line ideas.katana.html:3*/ if err := ComponentsLayout(w, __c2); err != nil {
 			return err
 		}

@@ -4,6 +4,7 @@ package routes
 
 import (
 	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/routing"
@@ -15,6 +16,8 @@ import (
 // Web registers the web routes: the source framework's routes/web.php.
 // They run with the "web" middleware group (sessions, cookies, CSRF).
 func Web(r *routing.Router) {
+	routebind.Model[*models.Idea](r, "idea")
+
 	r.Get("/", func(c *http.Ctx) error {
 		tasks := []string{"Go to the market", "Walk the dog", "Watch a Golara lesson"}
 		log.Debug(c, "tasks loaded", "tasks", tasks)
@@ -35,10 +38,7 @@ func Web(r *routing.Router) {
 	})
 
 	r.Get("/ideas", func(c *http.Ctx) error {
-		ideas, err := strata.Query[*models.Idea](c).
-			Where(models.IdeaColState, "pending").
-			Latest().
-			Get(c)
+		ideas, err := strata.Query[*models.Idea](c).Latest().Get(c)
 		if err != nil {
 			return err
 		}
@@ -55,4 +55,31 @@ func Web(r *routing.Router) {
 
 		return c.Redirect(302, "/ideas")
 	})
+
+	r.Get("/ideas/{idea}", func(c *http.Ctx) error {
+		idea, _ := routebind.Get[*models.Idea](c, "idea")
+		return http.RenderView(c, 200, views.IdeasShow, views.IdeasShowData{Idea: idea})
+	}).As("ideas.show")
+
+	r.Get("/ideas/{idea}/edit", func(c *http.Ctx) error {
+		idea, _ := routebind.Get[*models.Idea](c, "idea")
+		return http.RenderView(c, 200, views.IdeasEdit, views.IdeasEditData{Idea: idea})
+	}).As("ideas.edit")
+
+	r.Patch("/ideas/{idea}", func(c *http.Ctx) error {
+		idea, _ := routebind.Get[*models.Idea](c, "idea")
+		idea.Description = c.InputString("description")
+		if err := strata.Save(c, idea); err != nil {
+			return err
+		}
+		return routing.Redirect(c).Route("ideas.show", idea.ID).Send()
+	}).As("ideas.update")
+
+	r.Delete("/ideas/{idea}", func(c *http.Ctx) error {
+		idea, _ := routebind.Get[*models.Idea](c, "idea")
+		if err := strata.Delete(c, idea); err != nil {
+			return err
+		}
+		return c.Redirect(302, "/ideas")
+	}).As("ideas.destroy")
 }

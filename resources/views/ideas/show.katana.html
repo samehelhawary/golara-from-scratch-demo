@@ -1,0 +1,10 @@
+@use("demo/app/models")
+@props(idea *models.Idea)
+<x-layout title="Idea">
+    <a href="/ideas" class="text-sm text-stone-500">&larr; All ideas</a>
+
+    <h1 class="mt-4">{{ idea.Description }}</h1>
+    <p class="mt-2 text-stone-500">State: {{ idea.State }}</p>
+
+    <a href="/ideas/{{ idea.ID }}/edit" class="mt-6 inline-block font-semibold">Edit</a>
+</x-layout>
