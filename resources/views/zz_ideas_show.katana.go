@@ -13,7 +13,8 @@ import (
 
 // IdeasShowData is the data of the ideas.show view (its @props).
 type IdeasShowData struct {
-	Idea *models.Idea
+	Idea  *models.Idea
+	Owner *models.User
 }
 
 // IdeasShowDataFromMap builds IdeasShowData from a map keyed by prop name.
@@ -30,6 +31,12 @@ func IdeasShowDataFromMap(m map[string]any) (IdeasShowData, error) {
 				return d, fmt.Errorf("%w: prop idea of view ideas.show is %T, want *models.Idea", view.ErrDataType, v)
 			}
 			d.Idea = x
+		case "owner":
+			x, ok := v.(*models.User)
+			if !ok {
+				return d, fmt.Errorf("%w: prop owner of view ideas.show is %T, want *models.User", view.ErrDataType, v)
+			}
+			d.Owner = x
 		}
 	}
 	return d, nil
@@ -40,6 +47,8 @@ func IdeasShow(w *katana.Writer, d IdeasShowData) error {
 	d = view.Compose(w, "ideas.show", d)
 	idea := d.Idea
 	_ = idea
+	owner := d.Owner
+	_ = owner
 	/*line ideas/show.katana.html:3*/ {
 		__c1 := NewComponentsLayoutData()
 		__c1.Title = "Idea"
@@ -48,7 +57,9 @@ func IdeasShow(w *katana.Writer, d IdeasShowData) error {
 		/*line ideas/show.katana.html:6:21*/ katana.Escape(w /*line ideas/show.katana.html:6:23*/, idea.Description)
 		/*line ideas/show.katana.html:6:43*/ w.Raw("</h1>\n    <p class=\"mt-2 text-stone-500\">State: ")
 		/*line ideas/show.katana.html:7:42*/ katana.Escape(w /*line ideas/show.katana.html:7:44*/, idea.State)
-		/*line ideas/show.katana.html:7:58*/ w.Raw("</p>\n\n    <a href=\"/ideas/")
+		/*line ideas/show.katana.html:7:58*/ w.Raw(" · by ")
+		/*line ideas/show.katana.html:7:65*/ katana.Escape(w /*line ideas/show.katana.html:7:67*/, owner.Name)
+		/*line ideas/show.katana.html:7:81*/ w.Raw("</p>\n\n    <a href=\"/ideas/")
 		/*line ideas/show.katana.html:9:20*/ katana.Escape(w /*line ideas/show.katana.html:9:22*/, idea.ID)
 		/*line ideas/show.katana.html:9:33*/ w.Raw("/edit\" class=\"btn btn-outline btn-sm mt-6\">Edit</a>\n")
 		/*line ideas/show.katana.html:10*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})

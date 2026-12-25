@@ -11,6 +11,17 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/genapi"
 )
 
+// IdeaRel holds the relations of Idea.
+var IdeaRel = struct {
+	User *strata.Relation[*Idea, *User]
+}{
+	User: &strata.Relation[*Idea, *User]{
+		Name: "user",
+		Kind: strata.BelongsTo,
+		One:  func(m *Idea) **User { return &m.User },
+	},
+}
+
 // Column names of Idea.
 const (
 	IdeaColID          = "id"
@@ -52,6 +63,7 @@ func init() {
 		Track:        true,
 		Fillable:     []string{IdeaColUserID, IdeaColDescription, IdeaColState},
 		Guarded:      []string{"*"},
+		Relations:    []strata.Relationship[*Idea]{IdeaRel.User},
 		Ptr: func(m *Idea, i int) any {
 			switch i {
 			case 0:
@@ -111,6 +123,17 @@ func init() {
 // MarshalJSON encodes Idea as the source framework's toJson.
 func (m Idea) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
 
+// UserRel holds the relations of User.
+var UserRel = struct {
+	Ideas *strata.Relation[*User, *Idea]
+}{
+	Ideas: &strata.Relation[*User, *Idea]{
+		Name: "ideas",
+		Kind: strata.HasMany,
+		Many: func(m *User) *[]*Idea { return &m.Ideas },
+	},
+}
+
 // Column names of User.
 const (
 	UserColID              = "id"
@@ -159,6 +182,7 @@ func init() {
 		Fillable:     []string{UserColName, UserColEmail, UserColPassword},
 		Guarded:      []string{"*"},
 		Hidden:       []string{UserColPassword, UserColRemember},
+		Relations:    []strata.Relationship[*User]{UserRel.Ideas},
 		Ptr: func(m *User, i int) any {
 			switch i {
 			case 0:

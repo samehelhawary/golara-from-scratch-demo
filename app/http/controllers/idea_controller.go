@@ -20,10 +20,7 @@ type IdeaController struct{ Controller }
 // Index displays a listing of the resource.
 func (IdeaController) Index(c *http.Ctx) error {
 	user, _ := auth.UserAs[*models.User](c)
-	ideas, err := strata.Query[*models.Idea](c).
-		Where(models.IdeaColUserID, user.ID).
-		Latest().
-		Get(c)
+	ideas, err := models.UserRel.Ideas.Query(c, user).Latest().Get(c)
 	if err != nil {
 		return err
 	}
@@ -53,7 +50,11 @@ func (IdeaController) Store(c *http.Ctx) error {
 // Show displays the specified resource.
 func (IdeaController) Show(c *http.Ctx) error {
 	idea, _ := routebind.Get[*models.Idea](c, "idea")
-	return http.RenderView(c, 200, views.IdeasShow, views.IdeasShowData{Idea: idea})
+	owner, _, err := models.IdeaRel.User.First(c, idea)
+	if err != nil {
+		return err
+	}
+	return http.RenderView(c, 200, views.IdeasShow, views.IdeasShowData{Idea: idea, Owner: owner})
 }
 
 // Edit shows the form for editing the specified resource.

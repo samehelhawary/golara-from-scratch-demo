@@ -1,10 +1,10 @@
 @use("demo/app/models")
-@props(idea *models.Idea)
+@props(idea *models.Idea, owner *models.User)
 <x-layout title="Idea">
     <a href="/ideas" class="text-sm text-stone-500">&larr; All ideas</a>
 
     <h1 class="mt-4">{{ idea.Description }}</h1>
-    <p class="mt-2 text-stone-500">State: {{ idea.State }}</p>
+    <p class="mt-2 text-stone-500">State: {{ idea.State }} · by {{ owner.Name }}</p>
 
     <a href="/ideas/{{ idea.ID }}/edit" class="btn btn-outline btn-sm mt-6">Edit</a>
 </x-layout>

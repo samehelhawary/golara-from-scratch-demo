@@ -13,4 +13,6 @@ type Idea struct {
 	UserID      int64  `db:"user_id" fillable:""`
 	Description string `db:"description" fillable:""`
 	State       string `db:"state" fillable:""`
+
+	User *User `rel:"belongsTo"`
 }
