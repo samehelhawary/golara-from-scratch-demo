@@ -1,0 +1,71 @@
+package controllers
+
+import (
+	"github.com/samehelhawary/golara-framework/database/strata"
+	"github.com/samehelhawary/golara-framework/database/strata/routebind"
+	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/routing"
+
+	"demo/app/models"
+	"demo/resources/views"
+)
+
+// IdeaController is a resource controller: register it with
+// r.Resource("ideas", controllers.IdeaController{}).
+type IdeaController struct{ Controller }
+
+// Index displays a listing of the resource.
+func (IdeaController) Index(c *http.Ctx) error {
+	ideas, err := strata.Query[*models.Idea](c).Latest().Get(c)
+	if err != nil {
+		return err
+	}
+	return http.RenderView(c, 200, views.Ideas, views.IdeasData{Ideas: ideas})
+}
+
+// Create shows the form for creating a new resource.
+func (IdeaController) Create(c *http.Ctx) error {
+	return http.RenderView(c, 200, views.IdeasCreate, views.IdeasCreateData{})
+}
+
+// Store stores a newly created resource in storage.
+func (IdeaController) Store(c *http.Ctx) error {
+	if description := c.InputString("description"); description != "" {
+		idea := &models.Idea{Description: description, State: "pending"}
+		if err := strata.Create(c, idea); err != nil {
+			return err
+		}
+	}
+	return c.Redirect(302, "/ideas")
+}
+
+// Show displays the specified resource.
+func (IdeaController) Show(c *http.Ctx) error {
+	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	return http.RenderView(c, 200, views.IdeasShow, views.IdeasShowData{Idea: idea})
+}
+
+// Edit shows the form for editing the specified resource.
+func (IdeaController) Edit(c *http.Ctx) error {
+	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	return http.RenderView(c, 200, views.IdeasEdit, views.IdeasEditData{Idea: idea})
+}
+
+// Update updates the specified resource in storage.
+func (IdeaController) Update(c *http.Ctx) error {
+	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	idea.Description = c.InputString("description")
+	if err := strata.Save(c, idea); err != nil {
+		return err
+	}
+	return routing.Redirect(c).Route("ideas.show", idea.ID).Send()
+}
+
+// Destroy removes the specified resource from storage.
+func (IdeaController) Destroy(c *http.Ctx) error {
+	idea, _ := routebind.Get[*models.Idea](c, "idea")
+	if err := strata.Delete(c, idea); err != nil {
+		return err
+	}
+	return c.Redirect(302, "/ideas")
+}
