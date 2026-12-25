@@ -3,10 +3,12 @@
 package routes
 
 import (
+	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/routing"
 
+	"demo/app/models"
 	"demo/resources/views"
 )
 
@@ -33,34 +35,24 @@ func Web(r *routing.Router) {
 	})
 
 	r.Get("/ideas", func(c *http.Ctx) error {
-		return http.RenderView(c, 200, views.Ideas, views.IdeasData{Ideas: sessionIdeas(c)})
+		ideas, err := strata.Query[*models.Idea](c).
+			Where(models.IdeaColState, "pending").
+			Latest().
+			Get(c)
+		if err != nil {
+			return err
+		}
+		return http.RenderView(c, 200, views.Ideas, views.IdeasData{Ideas: ideas})
 	})
 
 	r.Post("/ideas", func(c *http.Ctx) error {
-		ideas := sessionIdeas(c)
 		if description := c.InputString("description"); description != "" {
-			ideas = append(ideas, description)
+			idea := &models.Idea{Description: description, State: "pending"}
+			if err := strata.Create(c, idea); err != nil {
+				return err
+			}
 		}
-		c.Session().Put("ideas", ideas)
 
 		return c.Redirect(302, "/ideas")
 	})
-}
-
-// sessionIdeas reads the ideas saved in the session. The session is stored
-// as JSON, so a []string comes back as []any on the next request.
-func sessionIdeas(c *http.Ctx) []string {
-	saved, _ := c.Session().Get("ideas")
-	var ideas []string
-	switch list := saved.(type) {
-	case []string:
-		ideas = append(ideas, list...)
-	case []any:
-		for _, idea := range list {
-			if s, ok := idea.(string); ok {
-				ideas = append(ideas, s)
-			}
-		}
-	}
-	return ideas
 }

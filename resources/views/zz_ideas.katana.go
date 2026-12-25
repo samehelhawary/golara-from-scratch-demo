@@ -4,6 +4,7 @@
 package views
 
 import (
+	"demo/app/models"
 	"fmt"
 
 	"github.com/samehelhawary/golara-framework/katana"
@@ -12,7 +13,7 @@ import (
 
 // IdeasData is the data of the ideas view (its @props).
 type IdeasData struct {
-	Ideas []string
+	Ideas []*models.Idea
 }
 
 // IdeasDataFromMap builds IdeasData from a map keyed by prop name.
@@ -24,9 +25,9 @@ func IdeasDataFromMap(m map[string]any) (IdeasData, error) {
 		}
 		switch k {
 		case "ideas":
-			x, ok := v.([]string)
+			x, ok := v.([]*models.Idea)
 			if !ok {
-				return d, fmt.Errorf("%w: prop ideas of view ideas is %T, want []string", view.ErrDataType, v)
+				return d, fmt.Errorf("%w: prop ideas of view ideas is %T, want []*models.Idea", view.ErrDataType, v)
 			}
 			d.Ideas = x
 		}
@@ -39,24 +40,24 @@ func Ideas(w *katana.Writer, d IdeasData) error {
 	d = view.Compose(w, "ideas", d)
 	ideas := d.Ideas
 	_ = ideas
-	/*line ideas.katana.html:2*/ {
+	/*line ideas.katana.html:3*/ {
 		__c2 := NewComponentsLayoutData()
 		__c2.Title = "Ideas"
 		__m3 := w.Mark()
-		/*line ideas.katana.html:3*/ w.Raw("    <h1>Ideas</h1>\n\n    <form action=\"/ideas\" method=\"POST\" class=\"mt-6 space-y-3\">\n        ")
-		/*line ideas.katana.html:6:8*/ katana.CSRFField(w)
-		/*line ideas.katana.html:7*/ w.Raw("        <textarea name=\"description\" rows=\"3\" placeholder=\"What is your idea?\"\n            class=\"w-full rounded-lg border border-stone-300 bg-white p-3\"></textarea>\n        <button type=\"submit\"\n            class=\"rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\">Save Idea</button>\n    </form>\n\n    ")
-		/*line ideas.katana.html:13:4*/ if /*line ideas.katana.html:13:8*/ len(ideas) > 0 {
-			/*line ideas.katana.html:14*/ w.Raw("        <ul class=\"mt-8 space-y-2\">\n            ")
-			/*line ideas.katana.html:15:12*/ for _, idea := range /*line ideas.katana.html:15:21*/ ideas {
-				/*line ideas.katana.html:16*/ w.Raw("                <li class=\"rounded-lg border border-stone-200 bg-white p-3\">")
-				/*line ideas.katana.html:16:76*/ katana.Escape(w /*line ideas.katana.html:16:78*/, idea)
-				/*line ideas.katana.html:16:86*/ w.Raw("</li>\n            ")
+		/*line ideas.katana.html:4*/ w.Raw("    <h1>Ideas</h1>\n\n    <form action=\"/ideas\" method=\"POST\" class=\"mt-6 space-y-3\">\n        ")
+		/*line ideas.katana.html:7:8*/ katana.CSRFField(w)
+		/*line ideas.katana.html:8*/ w.Raw("        <textarea name=\"description\" rows=\"3\" placeholder=\"What is your idea?\"\n            class=\"w-full rounded-lg border border-stone-300 bg-white p-3\"></textarea>\n        <button type=\"submit\"\n            class=\"rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\">Save Idea</button>\n    </form>\n\n    ")
+		/*line ideas.katana.html:14:4*/ if /*line ideas.katana.html:14:8*/ len(ideas) > 0 {
+			/*line ideas.katana.html:15*/ w.Raw("        <ul class=\"mt-8 space-y-2\">\n            ")
+			/*line ideas.katana.html:16:12*/ for _, idea := range /*line ideas.katana.html:16:21*/ ideas {
+				/*line ideas.katana.html:17*/ w.Raw("                <li class=\"rounded-lg border border-stone-200 bg-white p-3\">")
+				/*line ideas.katana.html:17:76*/ katana.Escape(w /*line ideas.katana.html:17:78*/, idea.Description)
+				/*line ideas.katana.html:17:98*/ w.Raw("</li>\n            ")
 			}
-			/*line ideas.katana.html:18*/ w.Raw("        </ul>\n    ")
+			/*line ideas.katana.html:19*/ w.Raw("        </ul>\n    ")
 		}
-		/*line ideas.katana.html:20*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
-		/*line ideas.katana.html:2*/ if err := ComponentsLayout(w, __c2); err != nil {
+		/*line ideas.katana.html:21*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line ideas.katana.html:3*/ if err := ComponentsLayout(w, __c2); err != nil {
 			return err
 		}
 	}

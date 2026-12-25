@@ -11,6 +11,97 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/genapi"
 )
 
+// Column names of Idea.
+const (
+	IdeaColID          = "id"
+	IdeaColCreatedAt   = "created_at"
+	IdeaColUpdatedAt   = "updated_at"
+	IdeaColDescription = "description"
+	IdeaColState       = "state"
+)
+
+// IdeaCols holds the column names of Idea.
+var IdeaCols = struct {
+	ID          string
+	CreatedAt   string
+	UpdatedAt   string
+	Description string
+	State       string
+}{
+	ID:          IdeaColID,
+	CreatedAt:   IdeaColCreatedAt,
+	UpdatedAt:   IdeaColUpdatedAt,
+	Description: IdeaColDescription,
+	State:       IdeaColState,
+}
+
+func init() {
+	strata.Register(&strata.Meta[*Idea]{
+		Name:         "Idea",
+		Table:        "ideas",
+		PrimaryKey:   "id",
+		KeyType:      strata.KeyInt,
+		Incrementing: true,
+		Timestamps:   true,
+		CreatedAt:    "created_at",
+		UpdatedAt:    "updated_at",
+		Columns:      []string{IdeaColID, IdeaColCreatedAt, IdeaColUpdatedAt, IdeaColDescription, IdeaColState},
+		Track:        true,
+		Fillable:     []string{IdeaColDescription, IdeaColState},
+		Guarded:      []string{"*"},
+		Ptr: func(m *Idea, i int) any {
+			switch i {
+			case 0:
+				return (*strataNullInt64)(&m.IDModel.ID)
+			case 1:
+				return (*strataNullTime)(&m.IDModel.CreatedAt)
+			case 2:
+				return (*strataNullTime)(&m.IDModel.UpdatedAt)
+			case 3:
+				return (*strataNullString)(&m.Description)
+			case 4:
+				return (*strataNullString)(&m.State)
+			}
+			return nil
+		},
+		Value: func(m *Idea, i int) any {
+			switch i {
+			case 0:
+				return m.IDModel.ID
+			case 1:
+				return m.IDModel.CreatedAt
+			case 2:
+				return m.IDModel.UpdatedAt
+			case 3:
+				return m.Description
+			case 4:
+				return m.State
+			}
+			return nil
+		},
+		AppendJSON: func(b []byte, m *Idea, i int, layout string) ([]byte, error) {
+			switch i {
+			case 0:
+				return strconv.AppendInt(b, m.IDModel.ID, 10), nil
+			case 1:
+				return genapi.AppendJSONTime(b, m.IDModel.CreatedAt, layout), nil
+			case 2:
+				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
+			case 3:
+				return genapi.AppendJSONString(b, m.Description), nil
+			}
+			return genapi.AppendJSONString(b, m.State), nil
+		},
+		Model: func(m *Idea) *strata.Model { return &m.Model },
+		New:   func() *Idea { return new(Idea) },
+		NewN:  func(n int) *Idea { return &make([]Idea, n)[0] },
+		Copy:  func(dst, src *Idea) { *dst = *src },
+	})
+}
+
+// MarshalJSON encodes Idea as the source framework's toJson.
+func (m Idea) MarshalJSON() ([]byte, error) { return strata.MarshalJSON(&m) }
+
 // Column names of User.
 const (
 	UserColID              = "id"

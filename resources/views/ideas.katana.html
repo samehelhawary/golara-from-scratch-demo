@@ -1,4 +1,5 @@
-@props(ideas []string)
+@use("demo/app/models")
+@props(ideas []*models.Idea)
 <x-layout title="Ideas">
     <h1>Ideas</h1>
 
@@ -13,7 +14,7 @@
     @if(len(ideas) > 0)
         <ul class="mt-8 space-y-2">
             @foreach(ideas as idea)
-                <li class="rounded-lg border border-stone-200 bg-white p-3">{{ idea }}</li>
+                <li class="rounded-lg border border-stone-200 bg-white p-3">{{ idea.Description }}</li>
             @endforeach
         </ul>
     @endif
