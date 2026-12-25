@@ -5,6 +5,7 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/routing"
+	"github.com/samehelhawary/golara-framework/validation"
 
 	"demo/app/models"
 	"demo/resources/views"
@@ -13,6 +14,8 @@ import (
 // IdeaController is a resource controller: register it with
 // r.Resource("ideas", controllers.IdeaController{}).
 type IdeaController struct{ Controller }
+
+var storeIdeaRules = validation.Rules{"description": "required|string|min:10"}.MustCompile()
 
 // Index displays a listing of the resource.
 func (IdeaController) Index(c *http.Ctx) error {
@@ -30,11 +33,14 @@ func (IdeaController) Create(c *http.Ctx) error {
 
 // Store stores a newly created resource in storage.
 func (IdeaController) Store(c *http.Ctx) error {
-	if description := c.InputString("description"); description != "" {
-		idea := &models.Idea{Description: description, State: "pending"}
-		if err := strata.Create(c, idea); err != nil {
-			return err
-		}
+	data, err := validation.ValidateRequest(c, storeIdeaRules)
+	if err != nil {
+		return err
+	}
+
+	idea := &models.Idea{Description: data["description"].(string), State: "pending"}
+	if err := strata.Create(c, idea); err != nil {
+		return err
 	}
 	return c.Redirect(302, "/ideas")
 }

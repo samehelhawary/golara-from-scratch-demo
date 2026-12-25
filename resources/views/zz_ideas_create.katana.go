@@ -27,8 +27,18 @@ func IdeasCreate(w *katana.Writer, d IdeasCreateData) error {
 		__m2 := w.Mark()
 		/*line ideas/create.katana.html:2*/ w.Raw("    <h1>Create Idea</h1>\n\n    <form action=\"/ideas\" method=\"POST\" class=\"mt-6 space-y-3\">\n        ")
 		/*line ideas/create.katana.html:5:8*/ katana.CSRFField(w)
-		/*line ideas/create.katana.html:6*/ w.Raw("        <textarea name=\"description\" rows=\"3\" placeholder=\"What is your idea?\"\n            class=\"w-full rounded-lg border border-stone-300 bg-white p-3\"></textarea>\n        <button type=\"submit\"\n            class=\"rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\">Save Idea</button>\n    </form>\n")
-		/*line ideas/create.katana.html:11*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line ideas/create.katana.html:6*/ w.Raw("        <textarea name=\"description\" rows=\"3\" placeholder=\"What is your idea?\"\n            class=\"w-full rounded-lg border border-stone-300 bg-white p-3\"\n        >")
+		/*line ideas/create.katana.html:8:9*/ katana.Escape(w /*line ideas/create.katana.html:8:11*/, katana.Old(w, "description", ""))
+		/*line ideas/create.katana.html:8:37*/ w.Raw("</textarea>\n        ")
+		/*line ideas/create.katana.html:9:8*/ {
+			__c3 := ComponentsFormsErrorData{}
+			__c3.Name = "description"
+			/*line ideas/create.katana.html:9:8*/ if err := ComponentsFormsError(w, __c3); err != nil {
+				return err
+			}
+		}
+		/*line ideas/create.katana.html:10*/ w.Raw("        <button type=\"submit\"\n            class=\"rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\">Save Idea</button>\n    </form>\n")
+		/*line ideas/create.katana.html:13*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line ideas/create.katana.html:1*/ if err := ComponentsLayout(w, __c1); err != nil {
 			return err
 		}
