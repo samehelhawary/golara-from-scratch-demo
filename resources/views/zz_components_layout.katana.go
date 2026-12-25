@@ -82,7 +82,7 @@ func ComponentsLayout(w *katana.Writer, d ComponentsLayoutData) error {
 	_ = attributes
 	slot := d.Slot
 	_ = slot
-	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
+	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"nord\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
 	/*line components/layout.katana.html:7:11*/ katana.Escape(w /*line components/layout.katana.html:7:13*/, title)
 	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    ")
 	/*line components/layout.katana.html:8:4*/ if err := vite.Render(w, []string{ /*line components/layout.katana.html:8:11*/ "resources/css/app.css" /*line components/layout.katana.html:8:35*/, "resources/js/app.js"}); err != nil {

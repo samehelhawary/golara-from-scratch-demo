@@ -1,5 +1,7 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+    themes: nord --default;
+}
 
 /* Tailwind scans the Katana views for the classes they use. */
 @source "../views/**/*.katana.html";

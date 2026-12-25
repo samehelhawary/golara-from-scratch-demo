@@ -8,13 +8,25 @@ import (
 	"github.com/samehelhawary/golara-framework/config"
 	"github.com/samehelhawary/golara-framework/foundation"
 	"github.com/samehelhawary/golara-framework/notify"
+
+	"demo/app/models"
 )
+
+// The worker rebuilds queued notifications, and the users they go to,
+// from these names.
+func init() {
+	notify.Register[IdeaPublished]("notifications.idea-published")
+	notify.RegisterNotifiable[*models.User]()
+}
 
 // IdeaPublished tells a user that their new idea is live.
 type IdeaPublished struct {
 	IdeaID      int64
 	Description string
 }
+
+// ShouldQueue sends it from the queue, not during the request.
+func (IdeaPublished) ShouldQueue() {}
 
 // Via sends it by mail.
 func (n IdeaPublished) Via(ctx context.Context, notifiable any) []string {

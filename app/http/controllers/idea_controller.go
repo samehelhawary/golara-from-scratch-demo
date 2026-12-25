@@ -3,6 +3,7 @@ package controllers
 import (
 	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/auth/gate"
+	"github.com/samehelhawary/golara-framework/bus"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
@@ -11,6 +12,7 @@ import (
 	"github.com/samehelhawary/golara-framework/validation"
 
 	"demo/app/http/requests"
+	"demo/app/jobs"
 	"demo/app/models"
 	"demo/app/notifications"
 	"demo/resources/views"
@@ -55,6 +57,9 @@ func (IdeaController) Store(c *http.Ctx) error {
 	}
 	published := notifications.IdeaPublished{IdeaID: idea.ID, Description: idea.Description}
 	if err := notify.Send(c, user, published); err != nil {
+		return err
+	}
+	if err := bus.Dispatch(c, jobs.LogIdeaCreated{IdeaID: idea.ID}); err != nil {
 		return err
 	}
 	return c.Redirect(302, "/ideas")
