@@ -1,0 +1,38 @@
+package requests
+
+import (
+	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/validation"
+)
+
+// StoreIdeaRequest is a form request: validate it in a handler with
+// validation.Validated[requests.StoreIdeaRequest](c).
+type StoreIdeaRequest struct {
+	Description string `json:"description"`
+}
+
+// Authorize determines if the user is authorized to make this request.
+//
+// As generated it refuses every request with 403, so that a new form
+// request is not open by accident: write the check here and return nil to
+// allow the request, validation.ErrUnauthorized (or any error) to refuse
+// it. When the route's middleware or a policy already authorizes the
+// request, "return nil" (or deleting the method) allows everyone.
+func (r *StoreIdeaRequest) Authorize(c *http.Ctx) error {
+	return nil
+}
+
+// Rules returns the validation rules that apply to the request.
+func (r *StoreIdeaRequest) Rules() validation.Rules {
+	return validation.Rules{
+		"description": "required|string|min:10|max:2000",
+	}
+}
+
+// Messages returns custom messages for the rules.
+func (r *StoreIdeaRequest) Messages() map[string]string {
+	return map[string]string{
+		"description.required": "Please write a short description of your idea.",
+		"description.min":      "Give your idea a little more detail (at least 10 characters).",
+	}
+}
