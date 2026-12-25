@@ -13,6 +13,7 @@ func init() {
 		func(ctx context.Context, s *schema.Builder) error {
 			return s.Create(ctx, "ideas", func(t *schema.Blueprint) {
 				t.ID()
+				t.ForeignID("user_id").Constrained("users").CascadeOnDelete()
 				t.Text("description")
 				t.String("state").Default("pending")
 				t.Timestamps()

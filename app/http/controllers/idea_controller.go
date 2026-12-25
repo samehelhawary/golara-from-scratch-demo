@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"github.com/samehelhawary/golara-framework/auth"
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
@@ -18,7 +19,11 @@ type IdeaController struct{ Controller }
 
 // Index displays a listing of the resource.
 func (IdeaController) Index(c *http.Ctx) error {
-	ideas, err := strata.Query[*models.Idea](c).Latest().Get(c)
+	user, _ := auth.UserAs[*models.User](c)
+	ideas, err := strata.Query[*models.Idea](c).
+		Where(models.IdeaColUserID, user.ID).
+		Latest().
+		Get(c)
 	if err != nil {
 		return err
 	}
@@ -37,7 +42,8 @@ func (IdeaController) Store(c *http.Ctx) error {
 		return err
 	}
 
-	idea := &models.Idea{Description: req.Description, State: "pending"}
+	user, _ := auth.UserAs[*models.User](c)
+	idea := &models.Idea{UserID: user.ID, Description: req.Description, State: "pending"}
 	if err := strata.Create(c, idea); err != nil {
 		return err
 	}

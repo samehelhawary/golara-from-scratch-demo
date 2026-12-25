@@ -66,8 +66,11 @@ func Ideas(w *katana.Writer, d IdeasData) error {
 				/*line ideas.katana.html:13*/ w.Raw("            ")
 			}
 			/*line ideas.katana.html:14*/ w.Raw("        </div>\n    ")
+			/*line ideas.katana.html:15:5*/
+		} else {
+			/*line ideas.katana.html:16*/ w.Raw("        <div class=\"mt-8 rounded-box border border-dashed border-base-300 p-10 text-center\">\n            <p class=\"text-base-content/60\">No ideas yet. Create your first one.</p>\n        </div>\n    ")
 		}
-		/*line ideas.katana.html:16*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line ideas.katana.html:20*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
 		/*line ideas.katana.html:3*/ if err := ComponentsLayout(w, __c2); err != nil {
 			return err
 		}

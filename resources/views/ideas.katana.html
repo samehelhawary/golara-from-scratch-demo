@@ -12,5 +12,9 @@
                 <x-idea.card href="/ideas/{{ idea.ID }}">{{ idea.Description }}</x-idea.card>
             @endforeach
         </div>
+    @else
+        <div class="mt-8 rounded-box border border-dashed border-base-300 p-10 text-center">
+            <p class="text-base-content/60">No ideas yet. Create your first one.</p>
+        </div>
     @endif
 </x-layout>

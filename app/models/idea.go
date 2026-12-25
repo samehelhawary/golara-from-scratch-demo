@@ -10,6 +10,7 @@ import (
 //golara:model
 type Idea struct {
 	strata.IDModel
+	UserID      int64  `db:"user_id" fillable:""`
 	Description string `db:"description" fillable:""`
 	State       string `db:"state" fillable:""`
 }

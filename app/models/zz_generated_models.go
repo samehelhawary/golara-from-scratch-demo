@@ -16,6 +16,7 @@ const (
 	IdeaColID          = "id"
 	IdeaColCreatedAt   = "created_at"
 	IdeaColUpdatedAt   = "updated_at"
+	IdeaColUserID      = "user_id"
 	IdeaColDescription = "description"
 	IdeaColState       = "state"
 )
@@ -25,12 +26,14 @@ var IdeaCols = struct {
 	ID          string
 	CreatedAt   string
 	UpdatedAt   string
+	UserID      string
 	Description string
 	State       string
 }{
 	ID:          IdeaColID,
 	CreatedAt:   IdeaColCreatedAt,
 	UpdatedAt:   IdeaColUpdatedAt,
+	UserID:      IdeaColUserID,
 	Description: IdeaColDescription,
 	State:       IdeaColState,
 }
@@ -45,9 +48,9 @@ func init() {
 		Timestamps:   true,
 		CreatedAt:    "created_at",
 		UpdatedAt:    "updated_at",
-		Columns:      []string{IdeaColID, IdeaColCreatedAt, IdeaColUpdatedAt, IdeaColDescription, IdeaColState},
+		Columns:      []string{IdeaColID, IdeaColCreatedAt, IdeaColUpdatedAt, IdeaColUserID, IdeaColDescription, IdeaColState},
 		Track:        true,
-		Fillable:     []string{IdeaColDescription, IdeaColState},
+		Fillable:     []string{IdeaColUserID, IdeaColDescription, IdeaColState},
 		Guarded:      []string{"*"},
 		Ptr: func(m *Idea, i int) any {
 			switch i {
@@ -58,8 +61,10 @@ func init() {
 			case 2:
 				return (*strataNullTime)(&m.IDModel.UpdatedAt)
 			case 3:
-				return (*strataNullString)(&m.Description)
+				return (*strataNullInt64)(&m.UserID)
 			case 4:
+				return (*strataNullString)(&m.Description)
+			case 5:
 				return (*strataNullString)(&m.State)
 			}
 			return nil
@@ -73,8 +78,10 @@ func init() {
 			case 2:
 				return m.IDModel.UpdatedAt
 			case 3:
-				return m.Description
+				return m.UserID
 			case 4:
+				return m.Description
+			case 5:
 				return m.State
 			}
 			return nil
@@ -88,6 +95,8 @@ func init() {
 			case 2:
 				return genapi.AppendJSONTime(b, m.IDModel.UpdatedAt, layout), nil
 			case 3:
+				return strconv.AppendInt(b, m.UserID, 10), nil
+			case 4:
 				return genapi.AppendJSONString(b, m.Description), nil
 			}
 			return genapi.AppendJSONString(b, m.State), nil

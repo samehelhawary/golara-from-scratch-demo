@@ -38,7 +38,9 @@ func Web(r *routing.Router) {
 		return http.RenderView(c, 200, views.Contact, views.ContactData{})
 	})
 
-	r.Resource("ideas", controllers.IdeaController{})
+	r.Middleware("auth").Group(func(r *routing.Router) {
+		r.Resource("ideas", controllers.IdeaController{})
+	})
 
 	r.Group(func(r *routing.Router) {
 		r.Get("/register", gauth.RegisteredUserController{}.Create).As("register")
