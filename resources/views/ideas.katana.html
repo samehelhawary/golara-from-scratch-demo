@@ -1,0 +1,20 @@
+@props(ideas []string)
+<x-layout title="Ideas">
+    <h1>Ideas</h1>
+
+    <form action="/ideas" method="POST" class="mt-6 space-y-3">
+        @csrf
+        <textarea name="description" rows="3" placeholder="What is your idea?"
+            class="w-full rounded-lg border border-stone-300 bg-white p-3"></textarea>
+        <button type="submit"
+            class="rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white">Save Idea</button>
+    </form>
+
+    @if(len(ideas) > 0)
+        <ul class="mt-8 space-y-2">
+            @foreach(ideas as idea)
+                <li class="rounded-lg border border-stone-200 bg-white p-3">{{ idea }}</li>
+            @endforeach
+        </ul>
+    @endif
+</x-layout>

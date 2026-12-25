@@ -31,4 +31,36 @@ func Web(r *routing.Router) {
 	r.Get("/contact", func(c *http.Ctx) error {
 		return http.RenderView(c, 200, views.Contact, views.ContactData{})
 	})
+
+	r.Get("/ideas", func(c *http.Ctx) error {
+		return http.RenderView(c, 200, views.Ideas, views.IdeasData{Ideas: sessionIdeas(c)})
+	})
+
+	r.Post("/ideas", func(c *http.Ctx) error {
+		ideas := sessionIdeas(c)
+		if description := c.InputString("description"); description != "" {
+			ideas = append(ideas, description)
+		}
+		c.Session().Put("ideas", ideas)
+
+		return c.Redirect(302, "/ideas")
+	})
+}
+
+// sessionIdeas reads the ideas saved in the session. The session is stored
+// as JSON, so a []string comes back as []any on the next request.
+func sessionIdeas(c *http.Ctx) []string {
+	saved, _ := c.Session().Get("ideas")
+	var ideas []string
+	switch list := saved.(type) {
+	case []string:
+		ideas = append(ideas, list...)
+	case []any:
+		for _, idea := range list {
+			if s, ok := idea.(string); ok {
+				ideas = append(ideas, s)
+			}
+		}
+	}
+	return ideas
 }

@@ -83,11 +83,11 @@ func ComponentsLayout(w *katana.Writer, d ComponentsLayoutData) error {
 	_ = slot
 	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
 	/*line components/layout.katana.html:7:11*/ katana.Escape(w /*line components/layout.katana.html:7:13*/, title)
-	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <style>\n        body { margin: 0; font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; }\n        nav { display: flex; gap: 1.5rem; padding: 1.25rem 2rem; background: #1c1917; }\n        nav a { color: #fafaf9; text-decoration: none; font-weight: 600; }\n        main { max-width: 40rem; margin: 3rem auto; padding: 0 2rem; }\n    </style>\n</head>\n<body>\n    <nav>\n        <a href=\"/\">Home</a>\n        <a href=\"/about\">About</a>\n        <a href=\"/contact\">Contact</a>\n    </nav>\n    <main ")
-	/*line components/layout.katana.html:21:10*/ katana.Escape(w /*line components/layout.katana.html:21:12*/, attributes.Merge("class", "page"))
-	/*line components/layout.katana.html:21:49*/ w.Raw(">\n        ")
-	/*line components/layout.katana.html:22:8*/ katana.Escape(w /*line components/layout.katana.html:22:10*/, slot)
-	/*line components/layout.katana.html:22:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
+	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <style>\n        body { margin: 0; font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; }\n        nav { display: flex; gap: 1.5rem; padding: 1.25rem 2rem; background: #1c1917; }\n        nav a { color: #fafaf9; text-decoration: none; font-weight: 600; }\n        main { max-width: 40rem; margin: 3rem auto; padding: 0 2rem; }\n        h1 { font-size: 1.875rem; font-weight: 700; }\n        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }\n    </style>\n</head>\n<body>\n    <nav>\n        <a href=\"/\">Home</a>\n        <a href=\"/about\">About</a>\n        <a href=\"/contact\">Contact</a>\n        <a href=\"/ideas\">Ideas</a>\n    </nav>\n    <main ")
+	/*line components/layout.katana.html:25:10*/ katana.Escape(w /*line components/layout.katana.html:25:12*/, attributes.Merge("class", "page"))
+	/*line components/layout.katana.html:25:49*/ w.Raw(">\n        ")
+	/*line components/layout.katana.html:26:8*/ katana.Escape(w /*line components/layout.katana.html:26:10*/, slot)
+	/*line components/layout.katana.html:26:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
 	return w.Err()
 }
 
