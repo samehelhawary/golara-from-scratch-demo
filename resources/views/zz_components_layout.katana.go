@@ -81,13 +81,13 @@ func ComponentsLayout(w *katana.Writer, d ComponentsLayoutData) error {
 	_ = attributes
 	slot := d.Slot
 	_ = slot
-	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
+	/*line components/layout.katana.html:2*/ w.Raw("<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>")
 	/*line components/layout.katana.html:7:11*/ katana.Escape(w /*line components/layout.katana.html:7:13*/, title)
-	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <style>\n        body { margin: 0; font-family: system-ui, sans-serif; background: #fafaf9; color: #1c1917; }\n        nav { display: flex; gap: 1.5rem; padding: 1.25rem 2rem; background: #1c1917; }\n        nav a { color: #fafaf9; text-decoration: none; font-weight: 600; }\n        main { max-width: 40rem; margin: 3rem auto; padding: 0 2rem; }\n        h1 { font-size: 1.875rem; font-weight: 700; }\n        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }\n    </style>\n</head>\n<body>\n    <nav>\n        <a href=\"/\">Home</a>\n        <a href=\"/about\">About</a>\n        <a href=\"/contact\">Contact</a>\n        <a href=\"/ideas\">Ideas</a>\n    </nav>\n    <main ")
-	/*line components/layout.katana.html:25:10*/ katana.Escape(w /*line components/layout.katana.html:25:12*/, attributes.Merge("class", "page"))
-	/*line components/layout.katana.html:25:49*/ w.Raw(">\n        ")
-	/*line components/layout.katana.html:26:8*/ katana.Escape(w /*line components/layout.katana.html:26:10*/, slot)
-	/*line components/layout.katana.html:26:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
+	/*line components/layout.katana.html:7:22*/ w.Raw("</title>\n    <link href=\"https://cdn.jsdelivr.net/npm/daisyui@5\" rel=\"stylesheet\" type=\"text/css\">\n    <script src=\"https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\"></script>\n    <style>\n        h1 { font-size: 1.875rem; font-weight: 700; }\n        h2 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }\n    </style>\n</head>\n<body class=\"min-h-screen bg-base-200\">\n    <nav class=\"navbar border-b border-base-300 bg-base-100 px-6\">\n        <div class=\"navbar-start w-auto flex-1\">\n            <a href=\"/\" class=\"text-xl font-bold\">Idea</a>\n        </div>\n        <div class=\"navbar-center gap-1\">\n            <a href=\"/ideas\" class=\"btn btn-ghost btn-sm\">Ideas</a>\n            <a href=\"/about\" class=\"btn btn-ghost btn-sm\">About</a>\n            <a href=\"/contact\" class=\"btn btn-ghost btn-sm\">Contact</a>\n        </div>\n        <div class=\"navbar-end w-auto flex-1 gap-2\">\n            \n        </div>\n    </nav>\n    <main ")
+	/*line components/layout.katana.html:29:10*/ katana.Escape(w /*line components/layout.katana.html:29:12*/, attributes.Merge("class", "mx-auto max-w-4xl px-6 py-10"))
+	/*line components/layout.katana.html:29:73*/ w.Raw(">\n        ")
+	/*line components/layout.katana.html:30:8*/ katana.Escape(w /*line components/layout.katana.html:30:10*/, slot)
+	/*line components/layout.katana.html:30:18*/ w.Raw("\n    </main>\n</body>\n</html>\n")
 	return w.Err()
 }
 

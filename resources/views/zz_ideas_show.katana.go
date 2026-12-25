@@ -50,7 +50,7 @@ func IdeasShow(w *katana.Writer, d IdeasShowData) error {
 		/*line ideas/show.katana.html:7:42*/ katana.Escape(w /*line ideas/show.katana.html:7:44*/, idea.State)
 		/*line ideas/show.katana.html:7:58*/ w.Raw("</p>\n\n    <a href=\"/ideas/")
 		/*line ideas/show.katana.html:9:20*/ katana.Escape(w /*line ideas/show.katana.html:9:22*/, idea.ID)
-		/*line ideas/show.katana.html:9:33*/ w.Raw("/edit\" class=\"mt-6 inline-block font-semibold\">Edit</a>\n")
+		/*line ideas/show.katana.html:9:33*/ w.Raw("/edit\" class=\"btn btn-outline btn-sm mt-6\">Edit</a>\n")
 		/*line ideas/show.katana.html:10*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line ideas/show.katana.html:3*/ if err := ComponentsLayout(w, __c1); err != nil {
 			return err

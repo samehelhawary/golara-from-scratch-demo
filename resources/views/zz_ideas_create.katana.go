@@ -25,9 +25,13 @@ func IdeasCreate(w *katana.Writer, d IdeasCreateData) error {
 		__c1 := NewComponentsLayoutData()
 		__c1.Title = "Create Idea"
 		__m2 := w.Mark()
-		/*line ideas/create.katana.html:2*/ w.Raw("    <h1>Create Idea</h1>\n\n    <form action=\"/ideas\" method=\"POST\" class=\"mt-6 space-y-3\">\n        ")
+		/*line ideas/create.katana.html:2*/ w.Raw("    <h1>Create Idea</h1>\n\n    <form action=\"/ideas\" method=\"POST\" class=\"mt-6 space-y-4\">\n        ")
 		/*line ideas/create.katana.html:5:8*/ katana.CSRFField(w)
-		/*line ideas/create.katana.html:6*/ w.Raw("        <textarea name=\"description\" rows=\"3\" placeholder=\"What is your idea?\"\n            class=\"w-full rounded-lg border border-stone-300 bg-white p-3\"\n        >")
+		/*line ideas/create.katana.html:6*/ w.Raw("        <textarea name=\"description\" rows=\"4\" placeholder=\"What is your idea?\"\n            class=\"textarea w-full ")
+		/*line ideas/create.katana.html:7:35*/ if _, ok := katana.ErrorMessage(w /*line ideas/create.katana.html:7:41*/, "description"); ok {
+			/*line ideas/create.katana.html:7:56*/ w.Raw(" textarea-error ")
+		}
+		/*line ideas/create.katana.html:7:81*/ w.Raw("\"\n        >")
 		/*line ideas/create.katana.html:8:9*/ katana.Escape(w /*line ideas/create.katana.html:8:11*/, katana.Old(w, "description", ""))
 		/*line ideas/create.katana.html:8:37*/ w.Raw("</textarea>\n        ")
 		/*line ideas/create.katana.html:9:8*/ {
@@ -37,8 +41,8 @@ func IdeasCreate(w *katana.Writer, d IdeasCreateData) error {
 				return err
 			}
 		}
-		/*line ideas/create.katana.html:10*/ w.Raw("        <button type=\"submit\"\n            class=\"rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\">Save Idea</button>\n    </form>\n")
-		/*line ideas/create.katana.html:13*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
+		/*line ideas/create.katana.html:10*/ w.Raw("        <div class=\"flex gap-2\">\n            <button type=\"submit\" class=\"btn btn-primary\">Save Idea</button>\n            <a href=\"/ideas\" class=\"btn btn-ghost\">Cancel</a>\n        </div>\n    </form>\n")
+		/*line ideas/create.katana.html:15*/ __c1.Slot = w.TakeSlot(__m2, katana.Attributes{})
 		/*line ideas/create.katana.html:1*/ if err := ComponentsLayout(w, __c1); err != nil {
 			return err
 		}

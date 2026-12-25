@@ -1,19 +1,16 @@
 @use("demo/app/models")
 @props(ideas []*models.Idea)
 <x-layout title="Ideas">
-    <h1>Ideas</h1>
-
-    <a href="/ideas/create"
-        class="mt-4 inline-block rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white"
-    >New Idea</a>
+    <div class="flex items-center justify-between">
+        <h1>Ideas</h1>
+        <a href="/ideas/create" class="btn btn-primary">New Idea</a>
+    </div>
 
     @if(len(ideas) > 0)
-        <ul class="mt-8 space-y-2">
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach(ideas as idea)
-                <li class="rounded-lg border border-stone-200 bg-white p-3">
-                    <a href="/ideas/{{ idea.ID }}">{{ idea.Description }}</a>
-                </li>
+                <x-idea.card href="/ideas/{{ idea.ID }}">{{ idea.Description }}</x-idea.card>
             @endforeach
-        </ul>
+        </div>
     @endif
 </x-layout>

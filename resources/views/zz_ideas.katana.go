@@ -44,19 +44,30 @@ func Ideas(w *katana.Writer, d IdeasData) error {
 		__c2 := NewComponentsLayoutData()
 		__c2.Title = "Ideas"
 		__m3 := w.Mark()
-		/*line ideas.katana.html:4*/ w.Raw("    <h1>Ideas</h1>\n\n    <a href=\"/ideas/create\"\n        class=\"mt-4 inline-block rounded-lg bg-stone-900 px-5 py-2 font-semibold text-white\"\n    >New Idea</a>\n\n    ")
-		/*line ideas.katana.html:10:4*/ if /*line ideas.katana.html:10:8*/ len(ideas) > 0 {
-			/*line ideas.katana.html:11*/ w.Raw("        <ul class=\"mt-8 space-y-2\">\n            ")
-			/*line ideas.katana.html:12:12*/ for _, idea := range /*line ideas.katana.html:12:21*/ ideas {
-				/*line ideas.katana.html:13*/ w.Raw("                <li class=\"rounded-lg border border-stone-200 bg-white p-3\">\n                    <a href=\"/ideas/")
-				/*line ideas.katana.html:14:36*/ katana.Escape(w /*line ideas.katana.html:14:38*/, idea.ID)
-				/*line ideas.katana.html:14:49*/ w.Raw("\">")
-				/*line ideas.katana.html:14:51*/ katana.Escape(w /*line ideas.katana.html:14:53*/, idea.Description)
-				/*line ideas.katana.html:14:73*/ w.Raw("</a>\n                </li>\n            ")
+		/*line ideas.katana.html:4*/ w.Raw("    <div class=\"flex items-center justify-between\">\n        <h1>Ideas</h1>\n        <a href=\"/ideas/create\" class=\"btn btn-primary\">New Idea</a>\n    </div>\n\n    ")
+		/*line ideas.katana.html:9:4*/ if /*line ideas.katana.html:9:8*/ len(ideas) > 0 {
+			/*line ideas.katana.html:10*/ w.Raw("        <div class=\"mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n            ")
+			/*line ideas.katana.html:11:12*/ for _, idea := range /*line ideas.katana.html:11:21*/ ideas {
+				/*line ideas.katana.html:12*/ w.Raw("                ")
+				/*line ideas.katana.html:12:16*/ {
+					__m5 := w.Mark()
+					/*line ideas.katana.html:12:35*/ w.Raw("/ideas/")
+					/*line ideas.katana.html:12:42*/ katana.Unescaped(w /*line ideas.katana.html:12:44*/, idea.ID)
+					__v5 := w.TakeHTML(__m5)
+					__c4 := NewComponentsIdeaCardData()
+					__c4.Href = string(__v5)
+					__m6 := w.Mark()
+					/*line ideas.katana.html:12:57*/ katana.Escape(w /*line ideas.katana.html:12:59*/, idea.Description)
+					/*line ideas.katana.html:12:79*/ __c4.Slot = w.TakeSlot(__m6, katana.Attributes{})
+					/*line ideas.katana.html:12:16*/ if err := ComponentsIdeaCard(w, __c4); err != nil {
+						return err
+					}
+				}
+				/*line ideas.katana.html:13*/ w.Raw("            ")
 			}
-			/*line ideas.katana.html:17*/ w.Raw("        </ul>\n    ")
+			/*line ideas.katana.html:14*/ w.Raw("        </div>\n    ")
 		}
-		/*line ideas.katana.html:19*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
+		/*line ideas.katana.html:16*/ __c2.Slot = w.TakeSlot(__m3, katana.Attributes{})
 		/*line ideas.katana.html:3*/ if err := ComponentsLayout(w, __c2); err != nil {
 			return err
 		}
