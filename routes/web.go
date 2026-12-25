@@ -3,10 +3,15 @@
 package routes
 
 import (
+	"io/fs"
+	"path/filepath"
+
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
+	"github.com/samehelhawary/golara-framework/errors"
 	"github.com/samehelhawary/golara-framework/http"
 	"github.com/samehelhawary/golara-framework/log"
 	"github.com/samehelhawary/golara-framework/routing"
+	"github.com/samehelhawary/golara-framework/vite"
 
 	"demo/app/http/controllers"
 	gauth "demo/app/http/controllers/auth"
@@ -54,4 +59,14 @@ func Web(r *routing.Router) {
 	}).Middleware("can:view-admin").As("admin")
 
 	r.Post("/logout", gauth.SessionController{}.Destroy).Middleware("auth").As("logout")
+
+	// The assets "npm run build" writes to public/build. In production
+	// a web server or CDN usually serves them instead.
+	r.WithoutMiddleware("web").Get("/build/{path}", func(c *http.Ctx) error {
+		p := c.Param("path")
+		if !fs.ValidPath(p) {
+			return errors.Abort(404)
+		}
+		return c.File(filepath.Join(vite.Default().Config().PublicPath, "build", filepath.FromSlash(p)))
+	}).Where("path", ".*")
 }
