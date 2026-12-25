@@ -78,10 +78,13 @@ func (u *User) EmailForPasswordReset() string { return u.Email }
 func (u *User) MailAddress() mail.Address { return mail.Addr(u.Email, u.Name) }
 
 // RouteNotificationFor routes notifications: mail goes to the user's
-// email address.
+// name and email address, database notifications to the user's row.
 func (u *User) RouteNotificationFor(_ context.Context, channel string, _ notify.Notification) any {
-	if channel == notify.Mail {
-		return u.Email
+	switch channel {
+	case notify.Mail:
+		return mail.Addr(u.Email, u.Name)
+	case notify.Database:
+		return notify.ModelRoute(u)
 	}
 	return nil
 }

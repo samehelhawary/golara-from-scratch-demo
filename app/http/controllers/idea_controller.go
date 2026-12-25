@@ -6,11 +6,13 @@ import (
 	"github.com/samehelhawary/golara-framework/database/strata"
 	"github.com/samehelhawary/golara-framework/database/strata/routebind"
 	"github.com/samehelhawary/golara-framework/http"
+	"github.com/samehelhawary/golara-framework/notify"
 	"github.com/samehelhawary/golara-framework/routing"
 	"github.com/samehelhawary/golara-framework/validation"
 
 	"demo/app/http/requests"
 	"demo/app/models"
+	"demo/app/notifications"
 	"demo/resources/views"
 )
 
@@ -49,6 +51,10 @@ func (IdeaController) Store(c *http.Ctx) error {
 	user, _ := auth.UserAs[*models.User](c)
 	idea := &models.Idea{UserID: user.ID, Description: req.Description, State: "pending"}
 	if err := strata.Create(c, idea); err != nil {
+		return err
+	}
+	published := notifications.IdeaPublished{IdeaID: idea.ID, Description: idea.Description}
+	if err := notify.Send(c, user, published); err != nil {
 		return err
 	}
 	return c.Redirect(302, "/ideas")
