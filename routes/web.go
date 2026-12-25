@@ -9,6 +9,7 @@ import (
 	"github.com/samehelhawary/golara-framework/routing"
 
 	"demo/app/http/controllers"
+	gauth "demo/app/http/controllers/auth"
 	"demo/app/models"
 	"demo/resources/views"
 )
@@ -38,4 +39,13 @@ func Web(r *routing.Router) {
 	})
 
 	r.Resource("ideas", controllers.IdeaController{})
+
+	r.Group(func(r *routing.Router) {
+		r.Get("/register", gauth.RegisteredUserController{}.Create).As("register")
+		r.Post("/register", gauth.RegisteredUserController{}.Store)
+		r.Get("/login", gauth.SessionController{}.Create).As("login")
+		r.Post("/login", gauth.SessionController{}.Store)
+	}, routing.Middleware("guest"))
+
+	r.Post("/logout", gauth.SessionController{}.Destroy).Middleware("auth").As("logout")
 }

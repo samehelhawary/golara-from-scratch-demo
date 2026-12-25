@@ -1,0 +1,22 @@
+<x-layout title="Sign In">
+    <div class="mx-auto max-w-md">
+        <h1>Sign In</h1>
+
+        <form action="/login" method="POST" class="mt-6 space-y-4">
+            @csrf
+            <label class="block">
+                <span class="text-sm font-medium">Email</span>
+                <input type="email" name="email" value="{{ old("email", "") }}" autocomplete="email"
+                    class="input mt-1 w-full @error("email") input-error @enderror">
+            </label>
+            <x-forms.error name="email" />
+            <label class="block">
+                <span class="text-sm font-medium">Password</span>
+                <input type="password" name="password" autocomplete="current-password"
+                    class="input mt-1 w-full @error("password") input-error @enderror">
+            </label>
+            <x-forms.error name="password" />
+            <button type="submit" class="btn btn-primary w-full">Sign In</button>
+        </form>
+    </div>
+</x-layout>

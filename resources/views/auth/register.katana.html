@@ -1,0 +1,34 @@
+<x-layout title="Register">
+    <div class="mx-auto max-w-md">
+        <h1>Register</h1>
+
+        <form action="/register" method="POST" class="mt-6 space-y-4">
+            @csrf
+            <label class="block">
+                <span class="text-sm font-medium">Name</span>
+                <input type="text" name="name" value="{{ old("name", "") }}" autocomplete="name"
+                    class="input mt-1 w-full @error("name") input-error @enderror">
+            </label>
+            <x-forms.error name="name" />
+            <label class="block">
+                <span class="text-sm font-medium">Email</span>
+                <input type="email" name="email" value="{{ old("email", "") }}" autocomplete="email"
+                    class="input mt-1 w-full @error("email") input-error @enderror">
+            </label>
+            <x-forms.error name="email" />
+            <label class="block">
+                <span class="text-sm font-medium">Password</span>
+                <input type="password" name="password" autocomplete="new-password"
+                    class="input mt-1 w-full @error("password") input-error @enderror">
+            </label>
+            <x-forms.error name="password" />
+            <label class="block">
+                <span class="text-sm font-medium">Confirm password</span>
+                <input type="password" name="password_confirmation" autocomplete="new-password"
+                    class="input mt-1 w-full @error("password_confirmation") input-error @enderror">
+            </label>
+            <x-forms.error name="password_confirmation" />
+            <button type="submit" class="btn btn-primary w-full">Create account</button>
+        </form>
+    </div>
+</x-layout>

@@ -23,7 +23,17 @@
             <a href="/contact" class="btn btn-ghost btn-sm">Contact</a>
         </div>
         <div class="navbar-end w-auto flex-1 gap-2">
-            {{-- Sign In and Register arrive in episode 14 --}}
+            @guest
+                <a href="/login" class="btn btn-ghost btn-sm">Sign In</a>
+                <a href="/register" class="btn btn-primary btn-sm">Register</a>
+            @endguest
+            @auth
+                <span class="text-sm">{{ userName(w) }}</span>
+                <form action="/logout" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-ghost btn-sm">Log Out</button>
+                </form>
+            @endauth
         </div>
     </nav>
     <main {{ attributes.Merge("class", "mx-auto max-w-4xl px-6 py-10") }}>
